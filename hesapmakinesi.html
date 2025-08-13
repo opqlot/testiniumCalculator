@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testinium Calculator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+  :root {
+    --testinium-blue: #008FD6;
+    --dark-blue: #005f90;
+    --light-bg: #f0f4f8;
+    --white: #ffffff;
+    --text-color: #333333;
+    --button-bg: #e0e6ec;
+    --button-hover: #d2dce6;
+    --operator-bg: #008FD6;
+    --operator-hover: #005f90;
+    --equal-bg: #008FD6;
+    --equal-hover: #005f90;
+    --clear-bg: #dc3545;
+    --clear-hover: #c82333;
+  }
+  body {
+    background: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .calculator {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    padding: 25px 30px 30px;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    user-select: none;
+  }
+  .logo svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--testinium-blue);
+    margin-right: 12px;
+  }
+  .logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--testinium-blue);
+    letter-spacing: 1px;
+  }
+  .display {
+    background: var(--light-bg);
+    border-radius: 15px;
+    font-size: 2.2rem;
+    padding: 18px 25px;
+    text-align: right;
+    width: 100%;
+    margin-bottom: 25px;
+    color: var(--text-color);
+    min-height: 60px;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    width: 100%;
+  }
+  button {
+    background: var(--button-bg);
+    border: none;
+    border-radius: 12px;
+    padding: 20px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    user-select: none;
+  }
+  button:hover {
+    background: var(--button-hover);
+    transform: scale(1.05);
+  }
+  button.operator {
+    background: var(--operator-bg);
+    color: var(--white);
+  }
+  button.operator:hover {
+    background: var(--operator-hover);
+  }
+  button.equal {
+    background: var(--equal-bg);
+    color: var(--white);
+    grid-column: span 4;
+  }
+  button.equal:hover {
+    background: var(--equal-hover);
+  }
+  button.clear {
+    background: var(--clear-bg);
+    color: var(--white);
+  }
+  button.clear:hover {
+    background: var(--clear-hover);
+  }
+  @media (max-width: 400px) {
+    .calculator {
+      width: 90vw;
+      padding: 20px;
+    }
+    .display {
+      font-size: 1.8rem;
+      padding: 15px 20px;
+      min-height: 50px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 15px 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="calculator">
+  <div class="logo">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M50.4,14.6c-1.3-1.3-3.4-1.3-4.7,0L32,28.3L18.3,14.6c-1.3-1.3-3.4-1.3-4.7,0l-0.7,0.7c-1.3,1.3-1.3,3.4,0,4.7L27.6,32L12.9,46.7c-1.3,1.3-1.3,3.4,0,4.7l0.7,0.7c1.3,1.3,3.4,1.3,4.7,0L32,35.7l13.7,13.7c1.3,1.3,3.4,1.3,4.7,0l0.7-0.7c1.3-1.3,1.3-3.4,0-4.7L36.4,32l14.7-14.7c1.3-1.3,1.3-3.4,0-4.7L50.4,14.6z" stroke-width="0" />
+    </svg>
+    <div class="logo-text">Testinium</div>
+  </div>
+  <div id="display" class="display">0</div>
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="appendNumber('0')">0</button>
+    <button onclick="appendNumber('.')">.</button>
+    <button onclick="appendOperator('+')" class="operator">+</button>
+
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button onclick="appendOperator('-')" class="operator">−</button>
+
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button onclick="appendOperator('*')" class="operator">×</button>
+
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button onclick="appendOperator('/')" class="operator">÷</button>
+
+    <button onclick="calculate()" class="equal">=</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+  let expression = '';
+
+  function appendNumber(num) {
+    if(expression === '0') expression = '';
+    expression += num;
+    updateDisplay();
+  }
+
+  function appendOperator(op) {
+    if(expression === '') return;
+    if("+-*/".includes(expression.slice(-1))) {
+      expression = expression.slice(0, -1) + op;
+    } else {
+      expression += op;
+    }
+    updateDisplay();
+  }
+
+  function clearDisplay() {
+    expression = '';
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    display.textContent = expression || '0';
+  }
+
+  function calculate() {
+    if(expression === '') return;
+    try {
+      let result = eval(expression.replace('×', '*').replace('÷', '/'));
+      expression = result.toString();
+      updateDisplay();
+    } catch (e) {
+      display.textContent = 'Hata';
+      expression = '';
+    }
+  }
+</script>
+</body>
+</html>
